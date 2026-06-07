@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "c1f822ac-6f4e-4f05-87bd-ea851c201a09",
+    "name": "KharchaTracker API Collection (No Auth)",
+    "description": "API collection for KharchaTracker (Personal Expense Tracker). Standard CRUD operations without user registration or login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 350,\n  \"category\": \"Chai & Snacks\",\n  \"date\": \"2026-06-07\",\n  \"description\": \"Samosa and ginger tea party at college tapri\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/expenses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "expenses"
+          ]
+        },
+        "description": "Add a new expense item."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Expenses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/expenses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "expenses"
+          ]
+        },
+        "description": "Retrieve all saved expense items."
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/expenses/category/Chai & Snacks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "expenses",
+            "category",
+            "Chai & Snacks"
+          ]
+        },
+        "description": "Retrieve expenses filtered by category (case-insensitive)."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Expense",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 450,\n  \"category\": \"Chai & Snacks\",\n  \"date\": \"2026-06-07\",\n  \"description\": \"Chai and samosa party (with extra cookies package)\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/expenses/YOUR_EXPENSE_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "expenses",
+            "YOUR_EXPENSE_ID_HERE"
+          ]
+        },
+        "description": "Modify details of an existing expense record by ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Expense",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/expenses/YOUR_EXPENSE_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "expenses",
+            "YOUR_EXPENSE_ID_HERE"
+          ]
+        },
+        "description": "Remove an expense record by ID."
+      },
+      "response": []
+    }
+  ]
+}
